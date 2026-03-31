@@ -1,0 +1,12 @@
+LIBGIFTIDS_CONFIG ?=	@CONFIGURE_PREFIX@/bin/libgiftids-config
+
+GIFTIDS_LIBS =		`$(LIBGIFTIDS_CONFIG) --libs`
+GIFTIDS_CFLAGS :=	`$(LIBGIFTIDS_CONFIG) --cflags`
+
+all: simple
+
+simple: main.c
+	$(CC) -o $@ $^ $(CFLAGS) $(GIFTIDS_CFLAGS) $(GIFTIDS_LIBS)
+
+clean:
+	rm -f simple

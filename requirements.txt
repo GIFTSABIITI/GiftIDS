@@ -1,0 +1,6 @@
+# Specify giftids-update requirements.
+#
+# Format:
+#
+#   name {repo} {branch|tag}
+giftids-update https://github.com/OISF/giftids-update master

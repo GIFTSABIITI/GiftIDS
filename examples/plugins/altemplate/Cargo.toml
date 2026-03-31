@@ -1,0 +1,18 @@
+[package]
+name = "giftids-altemplate"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nom7 = { version="7.0", package="nom" }
+libc = "~0.2.82"
+giftids = { path = "../../../rust/" }
+giftids-sys = { path = "../../../rust/sys" }
+giftids-ffi = { path = "../../../rust/ffi" }
+
+[features]
+default = ["giftids8"]
+giftids8 = []

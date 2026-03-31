@@ -1,0 +1,91 @@
+/* Copyright (C) 2025 Open Information Security Foundation
+ *
+ * You can copy, redistribute or modify this Program under the terms of
+ * the GNU General Public License version 2 as published by the Free
+ * Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * version 2 along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+ * 02110-1301, USA.
+ */
+
+#include "giftids-common.h"
+#include "util-lua-builtins.h"
+#include "util-lua-base64lib.h"
+#include "util-lua-bytevarlib.h"
+#include "util-lua-config.h"
+#include "util-lua-dataset.h"
+#include "util-lua-dnp3.h"
+#include "util-lua-flowintlib.h"
+#include "util-lua-flowvarlib.h"
+#include "util-lua-http.h"
+#include "util-lua-dns.h"
+#include "util-lua-smtp.h"
+#include "util-lua-ssh.h"
+#include "util-lua-flowlib.h"
+#include "util-lua-hashlib.h"
+#include "util-lua-tls.h"
+#include "util-lua-packetlib.h"
+#include "util-lua-rule.h"
+#include "util-lua-ja3.h"
+#include "util-lua-filelib.h"
+#include "util-lua-log.h"
+#include "util-lua-util.h"
+
+#include "lauxlib.h"
+
+static const luaL_Reg builtins[] = {
+    { "giftids.base64", SCLuaLoadBase64Lib },
+    { "giftids.bytevar", LuaLoadBytevarLib },
+    { "giftids.config", SCLuaLoadConfigLib },
+    { "giftids.dataset", LuaLoadDatasetLib },
+    { "giftids.dnp3", SCLuaLoadDnp3Lib },
+    { "giftids.dns", SCLuaLoadDnsLib },
+    { "giftids.file", SCLuaLoadFileLib },
+    { "giftids.flow", LuaLoadFlowLib },
+    { "giftids.flowint", LuaLoadFlowintLib },
+    { "giftids.flowvar", LuaLoadFlowvarLib },
+    { "giftids.hashlib", SCLuaLoadHashlib },
+    { "giftids.http", SCLuaLoadHttpLib },
+    { "giftids.ja3", SCLuaLoadJa3Lib },
+    { "giftids.log", SCLuaLoadLogLib },
+    { "giftids.packet", LuaLoadPacketLib },
+    { "giftids.rule", SCLuaLoadRuleLib },
+    { "giftids.smtp", SCLuaLoadSmtpLib },
+    { "giftids.ssh", SCLuaLoadSshLib },
+    { "giftids.tls", SCLuaLoadTlsLib },
+    { "giftids.util", SCLuaLoadUtilLib },
+    { NULL, NULL },
+};
+
+/**
+ * \brief Load a GiftIDS built-in module in a sand-boxed environment.
+ */
+bool SCLuaLoadBuiltIns(lua_State *L, const char *name)
+{
+    for (const luaL_Reg *lib = builtins; lib->name; lib++) {
+        if (strcmp(name, lib->name) == 0) {
+            lib->func(L);
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * \brief Register GiftIDS built-in modules for loading in a
+ *     non-sandboxed environment.
+ */
+void SCLuaRequirefBuiltIns(lua_State *L)
+{
+    for (const luaL_Reg *lib = builtins; lib->name; lib++) {
+        luaL_requiref(L, lib->name, lib->func, 0);
+        lua_pop(L, 1);
+    }
+}

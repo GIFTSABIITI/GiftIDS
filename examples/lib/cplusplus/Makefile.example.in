@@ -1,0 +1,9 @@
+LIBGIFTIDS_CONFIG ?=	@CONFIGURE_PREFIX@/bin/libgiftids-config
+
+GIFTIDS_LIBS =		`$(LIBGIFTIDS_CONFIG) --libs`
+GIFTIDS_CFLAGS :=	`$(LIBGIFTIDS_CONFIG) --cflags`
+
+all: main
+
+main: main.cpp
+	$(CXX) -o $@ $^ $(GIFTIDS_CFLAGS) $(GIFTIDS_LIBS)

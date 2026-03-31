@@ -1,0 +1,17 @@
+[package]
+name = "giftidsctl"
+version = "@PACKAGE_VERSION@"
+edition = "2021"
+license = "GPL-2.0-only"
+description = "GiftIDS control tools"
+
+[[bin]]
+name = "giftidsctl"
+
+[dependencies]
+regex = "~1.5.6"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+once_cell = { version = "1.21.3" }
+# clap 4.5.58 requires clap_lex 1 which requires edition2024
+clap = { version = "=4.5.57", default-features = false, features = ["std", "derive", "help", "usage"] }

@@ -1,0 +1,7 @@
+*.pyc
+.cache
+build
+lib/
+scripts-*/
+giftids/config/defaults.py
+!giftids/config/defaults.py.in
